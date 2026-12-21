@@ -5,15 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Off Center — Cleveland · August 18–25, 2028</title>
   <meta name="description" content="A week of art, music and building in twelve empty lots. Cleveland, August 18–25 2028. We leave. The good stuff stays.">
+  <link rel="canonical" href="https://gooff.center/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Off Center">
   <meta property="og:title" content="Off Center — Cleveland · August 18–25, 2028">
   <meta property="og:description" content="A week of art, music and building in twelve empty lots. We leave. The good stuff stays.">
   <meta property="og:image" content="https://gooff.center/og-image.jpg">
-  <meta property="og:url" content="https://gooff.center">
+  <meta property="og:image:alt" content="Off Center wordmark. Cleveland, August 18–25, 2028.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://gooff.center/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Off Center — Cleveland 2028">
   <meta name="twitter:description" content="A week of art, music and building in twelve empty lots. We leave. The good stuff stays.">
+  <meta name="twitter:image" content="https://gooff.center/og-image.jpg">
+  <meta name="twitter:image:alt" content="Off Center wordmark. Cleveland, August 18–25, 2028.">
   <meta name="theme-color" content="#0E0D0B">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'><circle cx='75' cy='75' r='66' fill='none' stroke='%23E9E4D8' stroke-width='5'/><line x1='75' y1='0' x2='75' y2='150' stroke='%23E9E4D8' stroke-width='3'/><line x1='0' y1='75' x2='150' y2='75' stroke='%23E9E4D8' stroke-width='3'/><circle cx='104' cy='52' r='15' fill='%23E8B923'/></svg>">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,13 +33,14 @@
       --asphalt: #0E0D0B;      /* primary ground · night */
       --playa: #E9E4D8;        /* secondary ground · day, print */
       --goldenrod: #E8B923;    /* the sun, the weed, the burn */
-      --chicory: #4F6DE0;      /* links, live status */
+      --chicory: #5E7DF2;      /* links, live status · #4F6DE0 lifted to clear AA on asphalt */
       --bright: #F4F0E6;
       --soft: #C9C4B8;
       --dim: #9C978B;
-      --faint: #6B665C;
+      --faint: #8F887B;        /* #6B665C lifted to clear AA on asphalt */
       --panel: #1A1916;
-      --gold-deep: #5C4A0E;
+      --gold-deep: #41340A;     /* #5C4A0E darkened so the 10px note clears AA on goldenrod */
+      --rust: #E86A5A;         /* form errors on asphalt */
 
       --line: rgba(233, 228, 216, .15);
       --rule: rgba(233, 228, 216, .3);
@@ -62,10 +71,39 @@
     a { color: var(--playa); }
     a:hover { color: var(--goldenrod); }
 
+    .skip {
+      position: fixed;
+      left: 16px;
+      top: 0;
+      z-index: 20;
+      transform: translateY(-120%);
+      background: var(--goldenrod);
+      color: var(--asphalt);
+      padding: 10px 14px;
+      font: 700 12px/1 var(--display);
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+    .skip:hover,
+    .skip:focus { transform: none; color: var(--asphalt); }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     img, video { max-width: 100%; }
 
-    input { font-family: inherit; }
-    input::placeholder { color: var(--faint); }
+    input, textarea { font-family: inherit; }
+    input::placeholder,
+    textarea::placeholder { color: var(--faint); }
 
     .page { display: flex; flex-direction: column; min-height: 100vh; }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
@@ -232,6 +270,9 @@
       align-items: center;
       gap: 8px;
       color: var(--chicory);
+      /* the hero photo shows through the scrim; a near-solid plate keeps the blue at AA */
+      background: rgba(14, 13, 11, .92);
+      padding: 5px 8px;
     }
     .coords .live {
       width: 7px;
@@ -259,6 +300,7 @@
     /* the wordmark: OFF pushed right of the true center line */
     .wordmark { container-type: inline-size; }
     .wordmark-off-row {
+      display: block;
       position: relative;
       height: .96em;
       font-size: 72px;
@@ -273,6 +315,7 @@
       color: var(--goldenrod);
     }
     .wordmark-center {
+      display: block;
       font: 900 72px/1 var(--display);
       font-size: clamp(56px, 19cqw, 150px);
       letter-spacing: -.05em;
@@ -388,10 +431,12 @@
       position: absolute;
       left: 10px;
       bottom: 8px;
+      max-width: calc(100% - 20px);
+      padding: 3px 6px;
+      background: rgba(14, 13, 11, .82);
       font: 400 9px/1.4 var(--mono);
       letter-spacing: .1em;
       color: var(--playa);
-      text-shadow: 0 1px 3px rgba(14, 13, 11, .9);
     }
     .photo figcaption a,
     .hero-credit a {
@@ -511,8 +556,12 @@
       border: 2px solid var(--asphalt);
       color: var(--asphalt);
     }
-    .tickets-form input[type="email"]:focus { border-color: var(--asphalt); }
-    .tickets-form input::placeholder { color: rgba(14, 13, 11, .55); }
+    .tickets-form input[type="email"]:focus {
+      border-color: var(--asphalt);
+      outline: 2px solid var(--asphalt);
+      outline-offset: 3px;
+    }
+    .tickets-form input::placeholder { color: rgba(14, 13, 11, .72); }
     .tickets-form button {
       background: var(--asphalt);
       color: var(--playa);
@@ -614,7 +663,8 @@
     }
     .footer-mark:hover { color: var(--playa); }
     .footer-links { display: flex; gap: 20px; }
-    .footer-links a { color: inherit; text-decoration: none; }
+    .footer-links a,
+    .footer-links span { color: inherit; text-decoration: none; }
 
     /* ---- narrow screens ---- */
     @media (max-width: 720px) {
@@ -643,12 +693,20 @@
       .tickets-mark .oc-dot,
       .tickets-mark .oc-ring,
       .tickets-mark .oc-x { transition: none; }
+      .oc-logo:hover .oc-dot,
+      .oc-logo:hover .oc-ring,
+      .oc-logo:hover .oc-x,
+      .oc-logo:hover .oc-off,
+      .tickets:hover .tickets-mark .oc-dot,
+      .tickets:hover .tickets-mark .oc-ring,
+      .tickets:hover .tickets-mark .oc-x { transform: none; }
     }
   </style>
 </head>
 
 <body>
 <div class="page">
+  <a class="skip" href="#content">Skip to content</a>
 
   <header>
     <div class="header-inner">
@@ -672,6 +730,7 @@
     </div>
   </header>
 
+  <main id="content">
   <!-- hero -->
   <section id="top" class="hero">
     <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
@@ -689,8 +748,8 @@
       <div class="hero-grid">
         <div class="hero-col">
           <h1 class="wordmark">
-            <div class="wordmark-off-row"><div class="wordmark-off">OFF</div></div>
-            <div class="wordmark-center">CENTER</div>
+            <span class="wordmark-off-row"><span class="wordmark-off">OFF</span></span>
+            <span class="wordmark-center">CENTER</span>
           </h1>
           <div class="hero-dates">Cleveland. August 18–25, 2028.</div>
         </div>
@@ -712,7 +771,7 @@
             <div class="confirm" data-done hidden>YOU'RE IN · № <span data-ticket-no></span><br><span class="confirm-note">We'll email you when tickets open in March.</span></div>
             <div data-open>
               <div class="signup-row">
-                <label for="hero-email" hidden>Email address</label>
+                <label for="hero-email" class="visually-hidden">Email address</label>
                 <input id="hero-email" type="email" name="email" required placeholder="your email" autocomplete="email">
                 <button type="submit">Get on the list</button>
               </div>
@@ -784,7 +843,7 @@
         <div class="confirm" data-done hidden>YOU'RE IN · № <span data-ticket-no></span><br>We'll email you 48 hours before tickets open.</div>
         <div data-open>
           <div class="signup-row">
-            <label for="tickets-email" hidden>Email address</label>
+            <label for="tickets-email" class="visually-hidden">Email address</label>
             <input id="tickets-email" type="email" name="email" required placeholder="your email" autocomplete="email">
             <button type="submit">Hold my spot</button>
           </div>
@@ -812,14 +871,14 @@
 
           <div data-open>
             <div class="apply-grid">
-              <label for="apply-name" hidden>Your name</label>
+              <label for="apply-name" class="visually-hidden">Your name</label>
               <input id="apply-name" name="name" required placeholder="your name" autocomplete="name">
-              <label for="apply-email" hidden>Email address</label>
+              <label for="apply-email" class="visually-hidden">Email address</label>
               <input id="apply-email" type="email" name="email" required placeholder="your email" autocomplete="email">
             </div>
-            <label for="apply-link" hidden>Link to your work</label>
+            <label for="apply-link" class="visually-hidden">Link to your work</label>
             <input id="apply-link" name="link" placeholder="link to your work (optional)" autocomplete="url">
-            <label for="apply-idea" hidden>What do you want to build?</label>
+            <label for="apply-idea" class="visually-hidden">What do you want to build?</label>
             <textarea id="apply-idea" name="idea" required rows="4" placeholder="what do you want to build, and what would you need?"></textarea>
             <div class="signup-row"><button type="submit">Send it</button></div>
             <div class="signup-error" data-error hidden role="alert">That didn't send. Check your connection and try again.</div>
@@ -833,6 +892,7 @@
       </figure>
     </div>
   </section>
+  </main>
 
   <footer>
     <div class="footer-inner">
@@ -848,9 +908,9 @@
         <span>OFF CENTER · EDITION 01 · CLEVELAND</span>
       </a>
       <div class="footer-links">
-        <a href="#">INSTAGRAM</a>
-        <a href="#">PRESS</a>
-        <a href="#">CONTACT</a>
+        <span>INSTAGRAM</span>
+        <span>PRESS</span>
+        <span>CONTACT</span>
       </div>
       <div>NEXT → WEST TEXAS · 2029</div>
     </div>
@@ -861,6 +921,12 @@
 <script>
 (function () {
   'use strict';
+
+  var heroVideo = document.querySelector('.hero-video');
+  if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.pause();
+  }
 
   /* Gates open 18 Aug 2028, 16:00 EDT. */
   var TARGET = new Date('2028-08-18T16:00:00-04:00').getTime();
